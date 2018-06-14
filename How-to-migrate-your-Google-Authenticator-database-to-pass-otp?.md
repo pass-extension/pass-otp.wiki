@@ -1,5 +1,3 @@
-# Howto
-
 The script below transforms your Android's Google Authenticator sqlite3 database into a `pass-otp`-friendly string you can use on other of your devices in order to generate your TOTP tokens.
 
 After dumping the database from a rooted android phone using [these stackoverflow](https://android.stackexchange.com/questions/63252/how-do-i-back-up-google-authenticator#86861) hints, you just need to adapt and run the following script:
