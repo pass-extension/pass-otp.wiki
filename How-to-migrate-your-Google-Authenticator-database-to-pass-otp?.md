@@ -5,7 +5,7 @@ The script below transforms your Android's Google Authenticator sqlite3 database
 After dumping the database from a rooted android phone using [these stackoverflow](https://android.stackexchange.com/questions/63252/how-do-i-back-up-google-authenticator#86861) hints, you just need to adapt and run the following script:
 
 
-```
+```bash
 #!/bin/bash
 
 sqlite_run="sqlite3 -batch $HOME/tmp/google_authenticator_database.sqlite3"
