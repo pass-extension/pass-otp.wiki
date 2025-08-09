@@ -18,10 +18,5 @@ sqlite_run="sqlite3 -batch $HOME/tmp/google_authenticator_database.sqlite3"
 # To this:
 #otpauth://totp/johndoe@example.com@Google?secret=SECRET&issuer=Google
 
-for id in $($sqlite_run "select _id from accounts;"); do
-    email=$($sqlite_run "select email from accounts where _id=$id")
-    secret=$($sqlite_run "select secret from accounts where _id=$id")
-    issuer=$($sqlite_run "select issuer from accounts where _id=$id")
-    echo "otpauth://totp/${email}?secret=${secret}&issuer=${issuer}"
-done
+sqlite_run 'SELECT printf('otpauth://totp/%s?secret=%s&issuer=%s', email, secret, issuer) FROM accounts'
 ```
